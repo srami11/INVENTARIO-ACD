@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario Zarey</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Inventario Zarey</h1>
+        <p>Control por sedes</p>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">Tablero</button>
+      <button class="nav-btn" data-view="inventory">Inventario</button>
+      <button class="nav-btn" data-view="movement">Movimientos</button>
+      <button class="nav-btn" data-view="excel">Excel</button>
+      <button class="nav-btn" data-view="settings">Sedes</button>
+    </nav>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h2 id="viewTitle">Tablero</h2>
+        <p id="viewSubtitle">Resumen general del inventario madre y sedes.</p>
+      </div>
+      <div class="status" id="saveStatus">Conectando...</div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="cards">
+        <article class="card"><span>Referencias</span><strong id="statRefs">0</strong></article>
+        <article class="card"><span>Unidades totales</span><strong id="statUnits">0</strong></article>
+        <article class="card"><span>Sedes</span><strong id="statStores">3</strong></article>
+      </div>
+      <div class="panel">
+        <h3>Inventario madre consolidado</h3>
+        <div class="table-wrap"><table id="motherTable"></table></div>
+      </div>
+    </section>
+
+    <section id="inventory" class="view">
+      <div class="panel grid-2">
+        <div>
+          <h3>Consultar inventario</h3>
+          <div class="filters">
+            <label>Sede<select id="inventoryStore"></select></label>
+            <label>Buscar<input id="searchInput" placeholder="Referencia, descripción, talla o color" /></label>
+          </div>
+        </div>
+        <div class="actions end">
+          <button id="exportCurrentBtn" class="primary">Exportar vista actual</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table id="inventoryTable"></table></div>
+      </div>
+    </section>
+
+    <section id="movement" class="view">
+      <div class="panel">
+        <h3>Agregar o disminuir inventario manualmente</h3>
+        <form id="movementForm" class="form-grid">
+          <label>Sede<select id="movementStore" required></select></label>
+          <label>Tipo<select id="movementType"><option value="ENTRADA">Entrada</option><option value="SALIDA">Salida</option><option value="SET">Ajustar cantidad exacta</option></select></label>
+          <label>Referencia<input id="ref" required /></label>
+          <label>Descripción<input id="desc" /></label>
+          <label>Talla<input id="size" required /></label>
+          <label>Color<input id="color" required /></label>
+          <label>Cantidad<input id="qty" type="number" min="0" step="1" required /></label>
+          <button class="primary" type="submit">Guardar movimiento</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Eliminar una referencia</h3>
+        <p class="muted">Esto elimina esa referencia/talla/color de una sede específica o de todas las sedes.</p>
+        <div class="form-grid compact">
+          <label>Sede<select id="deleteStore"></select></label>
+          <label>Referencia<input id="deleteRef" /></label>
+          <label>Talla<input id="deleteSize" /></label>
+          <label>Color<input id="deleteColor" /></label>
+          <button id="deleteReferenceBtn" class="danger">Eliminar referencia</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="excel" class="view">
+      <div class="panel grid-2">
+        <div>
+          <h3>Importar por Excel</h3>
+          <p class="muted">Columnas aceptadas: Sede, Tipo, Referencia, Descripcion, Talla, Color, Cantidad.</p>
+          <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" />
+          <button id="importBtn" class="primary">Importar archivo</button>
+        </div>
+        <div>
+          <h3>Exportar / plantilla</h3>
+          <div class="actions wrap">
+            <button id="downloadTemplateBtn">Descargar plantilla</button>
+            <button id="exportAllBtn">Exportar inventario completo</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Historial de movimientos</h3>
+        <div class="table-wrap"><table id="historyTable"></table></div>
+      </div>
+    </section>
+
+    <section id="settings" class="view">
+      <div class="panel">
+        <h3>Nombres de sedes</h3>
+        <p class="muted">Cambia los nombres y la app los usará en filtros, importaciones y exportaciones.</p>
+        <div id="storeNameInputs" class="form-grid"></div>
+        <button id="saveStoresBtn" class="primary">Guardar nombres</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
