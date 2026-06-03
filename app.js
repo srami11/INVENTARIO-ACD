@@ -17,18 +17,14 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 
-/*
-  PASO OBLIGATORIO:
-  Reemplaza estos datos por la configuración web de tu proyecto Firebase.
-  Firebase Console > Project settings > Your apps > Web app > SDK setup and configuration.
-*/
 const firebaseConfig = {
-  apiKey: 'PEGA_AQUI_TU_API_KEY',
-  authDomain: 'PEGA_AQUI_TU_AUTH_DOMAIN',
-  projectId: 'PEGA_AQUI_TU_PROJECT_ID',
-  storageBucket: 'PEGA_AQUI_TU_STORAGE_BUCKET',
-  messagingSenderId: 'PEGA_AQUI_TU_MESSAGING_SENDER_ID',
-  appId: 'PEGA_AQUI_TU_APP_ID'
+  apiKey: "AIzaSyCQ6q0DtZSSNi1UhGIX0euFYtv9t5hrAgk",
+  authDomain: "inventario-acd.firebaseapp.com",
+  databaseURL: "https://inventario-acd-default-rtdb.firebaseio.com",
+  projectId: "inventario-acd",
+  storageBucket: "inventario-acd.firebasestorage.app",
+  messagingSenderId: "205724980791",
+  appId: "1:205724980791:web:11c8659461cde6dc5591b2"
 };
 
 const STORAGE_KEY = 'zarey_inventory_v4_cloud_backup';
