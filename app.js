@@ -46,7 +46,7 @@ let cloudReady = false;
 let listenersStarted = false;
 
 function firebaseIsConfigured(){
-  return firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('AIzaSyCQ6q0DtZSSNi1UhGIX0euFYtv9t5hrAgk');
+  return true
 }
 
 function loadState(){
